@@ -82,10 +82,10 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 ### PBI-005: CI workflow with path filters
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §12.1, §12.2, §11.5 · **Depends on** PBI-002, PBI-003, PBI-064
 
-- [ ] `ci.yml` has `backend`, `frontend`, `content`, `e2e`, and `security` jobs, triggered by `backend/**`, `frontend/**`, and `content/**` path filters.
-- [ ] The `backend` job runs `dotnet restore --locked-mode`, `dotnet format whitespace --verify-no-changes`, `dotnet build -c Release` (warnings as errors), and the tests with coverage.
-- [ ] An aggregate `ci-passed` job is the only required status check.
-- [ ] The Nx cache and NuGet cache are enabled. `permissions: contents: read` is the default.
+- [x] `ci.yml` has `backend`, `frontend`, `content`, `e2e`, and `security` jobs, triggered by `backend/**`, `frontend/**`, and `content/**` path filters.
+- [ ] The `backend` job runs `dotnet restore --locked-mode`, `dotnet format whitespace --verify-no-changes`, `dotnet build -c Release` (warnings as errors), and the tests with coverage. Coverage is pending until the first test project exists.
+- [x] An aggregate `ci-passed` job is the only required status check.
+- [x] The Nx cache and NuGet cache are enabled. `permissions: contents: read` is the default.
 
 ### PBI-006: Azure infrastructure (Terraform, state in Azure Storage)
 **Area** Infra · **Iteration** M0 · **Priority** M · **Effort** 8 · **Refs** TA §10.1, §10.2, §11 · **Depends on** PBI-002
