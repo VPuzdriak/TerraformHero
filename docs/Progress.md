@@ -19,15 +19,15 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | Metric | Value |
 | --- | --- |
 | Current phase | Specification complete. M0 in progress. |
-| MVP PBIs done | 4 / 59 |
-| MVP story points done | 11 / 280 |
+| MVP PBIs done | 5 / 59 |
+| MVP story points done | 13 / 280 |
 | Post-MVP PBIs | 5 (26+ pts) |
 
 ## Milestones
 
 | Milestone | Scope (TA §14) | PBIs | Points | Done | Status | Target date | Exit criteria met |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 4 | 🟦 | TBD | ⬜ |
+| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 5 | 🟦 | TBD | ⬜ |
 | M1: Engine core | Parser, evaluator, plan/apply, `/simulate` | 12 | 71 | 0 | ⬜ | TBD | ⬜ |
 | M2: Lesson experience | Lesson UI, content and checks, lessons 1–8 | 16 | 73 | 0 | ⬜ | TBD | ⬜ |
 | M3: Azure path complete | Full azurerm, modules, state, lessons 9–20 | 12 | 70 | 0 | ⬜ | TBD | ⬜ |
@@ -46,7 +46,7 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | PBI-064 | Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer) | M | 3 | ✅ | | | Warnings as errors everywhere. Marked done before merge; lock files, CI, and PR are still pending. |
 | PBI-002 | Aspire AppHost, ServiceDefaults, and empty API | M | 3 | ✅ | | | Health endpoints are mapped only in Development (ServiceDefaults default). Revisit before the PBI-008 smoke check. |
 | PBI-003 | Nx Angular application shell | M | 3 | ✅ | | | Chromium e2e passes locally. Firefox and WebKit projects not run yet. |
-| PBI-004 | Local orchestration of the frontend through Aspire | M | 2 | ⬜ | | | |
+| PBI-004 | Local orchestration of the frontend through Aspire | M | 2 | ✅ | | | `web` is a JavaScript resource in the AppHost, and `/api` is proxied through `proxy.conf.mjs` (JSON cannot read the Aspire-injected target). Standalone `nx run web:serve` still works without Aspire. |
 | PBI-005 | CI workflow with path filters | M | 3 | ⬜ | | | |
 | PBI-006 | Azure infrastructure (Terraform, state in Azure Storage) | M | 8 | ⬜ | | | |
 | PBI-007 | GitHub OIDC deployment identity and environments | M | 3 | ⬜ | | | |
@@ -169,6 +169,7 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 
 | Date | Change |
 | --- | --- |
+| 2026-12-15 | PBI-004 completed: `web` added to the AppHost with `AddJavaScriptApp` (Aspire.Hosting.JavaScript 17.0.1, central version). `proxy.conf.mjs` forwards `/api` to `services__api__http__0`, since JSON cannot read the Aspire-injected target. Verified through `aspire start`: `/api` reaches the API and the root serves. The API has no `/api` routes yet, so `/api/health` returns the API's 404. |
 | 2026-12-15 | PBI-064 backend build standards started: CPM, `Directory.Build.props`, `backend/.editorconfig`, `nuget.config`, and SonarAnalyzer.CSharp added. Lock files pending the first project. |
 | 2026-12-15 | PBI-003 Nx Angular application shell completed: `apps/web` (standalone, `OnPush`, lazy home route), `apps/web-e2e` (Playwright), and eight empty tagged libs from TA §11 with module-boundary constraints. Chromium e2e run pending CI. |
 | 2026-12-15 | Progress counters corrected to match the board: PBI-002 was done but not counted. |

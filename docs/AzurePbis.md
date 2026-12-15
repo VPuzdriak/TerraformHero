@@ -76,8 +76,8 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 ### PBI-004: Local orchestration of the frontend through Aspire
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 2 · **Refs** TA §11.4 · **Depends on** PBI-002, PBI-003
 
-- [ ] `frontend/apps/web/proxy.conf.json` forwards `/api` to the API, using the target supplied by Aspire.
-- [ ] The Angular app calls only the relative `/api` path, with no environment-specific URLs.
+- [x] `frontend/apps/web/proxy.conf.mjs` forwards `/api` to the API, using the target supplied by Aspire. The Angular dev server reads it from `services__api__http__0`. The file is `.mjs` instead of `.json` because a JSON config cannot read the Aspire-injected address.
+- [x] The Angular app calls only the relative `/api` path, with no environment-specific URLs.
 
 ### PBI-005: CI workflow with path filters
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §12.1, §12.2, §11.5 · **Depends on** PBI-002, PBI-003, PBI-064

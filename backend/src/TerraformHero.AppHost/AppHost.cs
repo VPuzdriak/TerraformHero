@@ -1,5 +1,9 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddDotnetProject("api", "../TerraformHero.Api/TerraformHero.Api.csproj");
+var api = builder.AddDotnetProject("api", "../TerraformHero.Api/TerraformHero.Api.csproj");
+
+builder.AddJavaScriptApp("web", "../../../frontend", "start")
+    .WithHttpEndpoint(env: "PORT")
+    .WithReference(api);
 
 await builder.Build().RunAsync();

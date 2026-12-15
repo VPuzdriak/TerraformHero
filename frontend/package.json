@@ -2,7 +2,9 @@
   "name": "@terraformHero",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "nx serve web"
+  },
   "private": true,
   "devDependencies": {
     "@angular-devkit/core": "~22.2.0",
