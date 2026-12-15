@@ -44,20 +44,20 @@ All PBIs share this **Definition of Done**:
 
 Create the repository layout with separate `backend/` and `frontend/` folders, plus shared `docs/`, `content/`, `infra/`, and `.github/`.
 
-- [ ] `backend/` contains `TerraformHero.slnx` and `global.json`. The build configuration files are delivered in PBI-064.
-- [ ] `frontend/` contains an empty Nx workspace with `package-lock.json`.
-- [ ] Root `.editorconfig` (`root = true`, shared basics), `.gitignore` (including Terraform `.terraform/` and state files), and `README.md` (how to run locally).
+- [x] `backend/` contains `TerraformHero.slnx` and `global.json`. The build configuration files are delivered in PBI-064.
+- [x] `frontend/` contains an empty Nx workspace with `package-lock.json`.
+- [x] Root `.editorconfig` (`root = true`, shared basics), `.gitignore` (including Terraform `.terraform/` and state files), and `README.md` (how to run locally).
 
 ### PBI-064: Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer)
 **Area** Backend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §11.5, NFR-10 · **Depends on** PBI-001
 
-- [ ] `backend/Directory.Packages.props` enables central package management (`ManagePackageVersionsCentrally`, `CentralPackageTransitivePinningEnabled`). No `.csproj` contains a package `Version`.
-- [ ] `SonarAnalyzer.CSharp` is added once as a `GlobalPackageReference` and is active in every project.
-- [ ] `backend/Directory.Build.props` sets `net11.0`, `Nullable`, `ImplicitUsings`, `LangVersion`, `AnalysisLevel=latest-recommended`, `EnforceCodeStyleInBuild`, `GenerateDocumentationFile` (src only), `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors` (always on, locally and in CI), and CI-only `ContinuousIntegrationBuild` and `Deterministic`.
-- [ ] `backend/.editorconfig` defines the C# style, naming rules, and IDE, CA, and Sonar severities, with a reason for every deviation from "Sonar way". Generated code is excluded.
+- [x] `backend/Directory.Packages.props` enables central package management (`ManagePackageVersionsCentrally`, `CentralPackageTransitivePinningEnabled`). No `.csproj` contains a package `Version`.
+- [x] `SonarAnalyzer.CSharp` is added once as a `GlobalPackageReference` and is active in every project.
+- [x] `backend/Directory.Build.props` sets `net11.0`, `Nullable`, `ImplicitUsings`, `LangVersion`, `AnalysisLevel=latest-recommended`, `EnforceCodeStyleInBuild`, `GenerateDocumentationFile` (src only), `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors` (always on, locally and in CI), and CI-only `ContinuousIntegrationBuild` and `Deterministic`.
+- [x] `backend/.editorconfig` defines the C# style, naming rules, and IDE, CA, and Sonar severities, with a reason for every deviation from "Sonar way". Generated code is excluded.
 - [ ] Lock files are committed (`RestorePackagesWithLockFile`). `nuget.config` has package source mapping, and `NuGetAudit` fails the build on high or critical advisories.
-- [ ] Check: a deliberate Sonar violation (e.g. an empty `catch`) fails both a local build and the CI build, and adding a `Version` to a `.csproj` fails the restore.
-- [ ] No `NoWarn` or `WarningsNotAsErrors` in project files. Rule tuning happens only in `.editorconfig`.
+- [x] Check: a deliberate Sonar violation (e.g. an empty `catch`) fails both a local build and the CI build, and adding a `Version` to a `.csproj` fails the restore.
+- [x] No `NoWarn` or `WarningsNotAsErrors` in project files. Rule tuning happens only in `.editorconfig`.
 
 ### PBI-002: Aspire AppHost, ServiceDefaults, and empty API
 **Area** Backend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §5.2, §11.4, NFR-08 · **Depends on** PBI-001, PBI-064
