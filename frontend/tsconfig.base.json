@@ -16,6 +16,18 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["@terraformHero"]
+    "customConditions": ["@terraformHero"],
+    "paths": {
+      "@terraformHero/feature-catalog": ["./libs/feature/catalog/src/index.ts"],
+      "@terraformHero/feature-lesson": ["./libs/feature/lesson/src/index.ts"],
+      "@terraformHero/ui-editor": ["./libs/ui/editor/src/index.ts"],
+      "@terraformHero/ui-terminal": ["./libs/ui/terminal/src/index.ts"],
+      "@terraformHero/ui-shared": ["./libs/ui/shared/src/index.ts"],
+      "@terraformHero/data-access-api": ["./libs/data-access/api/src/index.ts"],
+      "@terraformHero/data-access-progress": [
+        "./libs/data-access/progress/src/index.ts"
+      ],
+      "@terraformHero/util-markdown": ["./libs/util/markdown/src/index.ts"]
+    }
   }
 }

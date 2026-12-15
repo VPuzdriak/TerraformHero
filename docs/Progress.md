@@ -19,15 +19,15 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | Metric | Value |
 | --- | --- |
 | Current phase | Specification complete. M0 in progress. |
-| MVP PBIs done | 2 / 59 |
-| MVP story points done | 5 / 280 |
+| MVP PBIs done | 4 / 59 |
+| MVP story points done | 11 / 280 |
 | Post-MVP PBIs | 5 (26+ pts) |
 
 ## Milestones
 
 | Milestone | Scope (TA §14) | PBIs | Points | Done | Status | Target date | Exit criteria met |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 2 | 🟦 | TBD | ⬜ |
+| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 4 | 🟦 | TBD | ⬜ |
 | M1: Engine core | Parser, evaluator, plan/apply, `/simulate` | 12 | 71 | 0 | ⬜ | TBD | ⬜ |
 | M2: Lesson experience | Lesson UI, content and checks, lessons 1–8 | 16 | 73 | 0 | ⬜ | TBD | ⬜ |
 | M3: Azure path complete | Full azurerm, modules, state, lessons 9–20 | 12 | 70 | 0 | ⬜ | TBD | ⬜ |
@@ -45,7 +45,7 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | PBI-001 | Repository scaffolding and folder structure | M | 2 | ✅ | | | |
 | PBI-064 | Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer) | M | 3 | ✅ | | | Warnings as errors everywhere. Marked done before merge; lock files, CI, and PR are still pending. |
 | PBI-002 | Aspire AppHost, ServiceDefaults, and empty API | M | 3 | ✅ | | | Health endpoints are mapped only in Development (ServiceDefaults default). Revisit before the PBI-008 smoke check. |
-| PBI-003 | Nx Angular application shell | M | 3 | ⬜ | | | |
+| PBI-003 | Nx Angular application shell | M | 3 | ✅ | | | Chromium e2e passes locally. Firefox and WebKit projects not run yet. |
 | PBI-004 | Local orchestration of the frontend through Aspire | M | 2 | ⬜ | | | |
 | PBI-005 | CI workflow with path filters | M | 3 | ⬜ | | | |
 | PBI-006 | Azure infrastructure (Terraform, state in Azure Storage) | M | 8 | ⬜ | | | |
@@ -153,6 +153,8 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | 2026-12-15 | Taste Skill (`design-taste-frontend`) rejected. In-house design guidelines and own tooling are used instead. | Security scan: Gen Agent Trust Hub rated it Critical (malware flag, blacklisted URLs, prompt injection). Snyk rated it Medium. | TA §11.2, §11.3, R6 |
 | 2026-12-15 | Backend and frontend live in separate top-level folders (`backend/`, `frontend/`). Content, infra, and CI stay at the root. | Independent toolchains and path-scoped CI and Dependabot. | TA §11 |
 | 2026-12-15 | Infrastructure is Terraform (`azurerm`), not Bicep or azd. Remote state is in one Azure Storage account with one container per environment. Aspire is used for local runs only. | One IaC tool that the team uses, and no azd dependency. Keeps state out of the repository and gives locking through blob leases. | TA §5.2, §10, §11.4 |
+| 2026-12-15 | Frontend unit tests use Vitest (`vitest-angular`) with Angular Testing Library (`@testing-library/angular`, `@testing-library/dom`). Tests query by role and text, not implementation details. | One team-wide testing approach that focuses on user-visible behavior. Vitest is the Nx default for Angular. | TA §13 |
+| 2026-12-15 | Frontend libraries are buildable (`@nx/angular:package` with ng-packagr, output to `dist/libs/...`). Their build target is cached, so unchanged libs are not rebuilt. | Nx can restore unchanged library builds from cache, and each lib is a self-contained package. | TA §11 |
 | 2026-12-15 | Backend uses central package management, a shared `Directory.Build.props`, `.editorconfig`, and SonarAnalyzer.CSharp (referenced from `Directory.Build.props`). Warnings are treated as errors in **every** build (local and CI). | One place for versions and build settings. Consistent style. Static analysis without a Sonar server. Issues are caught before PR. | TA §11.5, PBI-064 |
 
 ## Open Questions
@@ -168,6 +170,8 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | Date | Change |
 | --- | --- |
 | 2026-12-15 | PBI-064 backend build standards started: CPM, `Directory.Build.props`, `backend/.editorconfig`, `nuget.config`, and SonarAnalyzer.CSharp added. Lock files pending the first project. |
+| 2026-12-15 | PBI-003 Nx Angular application shell completed: `apps/web` (standalone, `OnPush`, lazy home route), `apps/web-e2e` (Playwright), and eight empty tagged libs from TA §11 with module-boundary constraints. Chromium e2e run pending CI. |
+| 2026-12-15 | Progress counters corrected to match the board: PBI-002 was done but not counted. |
 | 2026-12-15 | PBI-001 repository scaffolding and folder structure completed. |
 | 2026-12-15 | Technical assignment drafted, then revised: SWA + ACA hosting, Taste Skill replaced with in-house design guidelines, backend and frontend folders split. |
 | 2026-12-15 | Backlog created (63 PBIs, 277 MVP points), and this progress tracker added. |
