@@ -2,5 +2,36 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": []
+  "references": [
+    {
+      "path": "./libs/data-access/progress"
+    },
+    {
+      "path": "./libs/data-access/api"
+    },
+    {
+      "path": "./libs/feature/catalog"
+    },
+    {
+      "path": "./libs/feature/lesson"
+    },
+    {
+      "path": "./libs/util/markdown"
+    },
+    {
+      "path": "./libs/ui/terminal"
+    },
+    {
+      "path": "./libs/ui/editor"
+    },
+    {
+      "path": "./libs/ui/shared"
+    },
+    {
+      "path": "./apps/web-e2e"
+    },
+    {
+      "path": "./apps/web"
+    }
+  ]
 }

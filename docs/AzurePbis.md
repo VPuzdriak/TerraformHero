@@ -69,9 +69,9 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 ### PBI-003: Nx Angular application shell
 **Area** Frontend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §11, §11.1 · **Depends on** PBI-001
 
-- [ ] `apps/web` and `apps/web-e2e` (Playwright) are generated. The app uses standalone components, `OnPush`, and lazy routes.
-- [ ] Empty libs are created with tags (`type:feature|ui|data-access|util`), and `@nx/enforce-module-boundaries` is enabled.
-- [ ] `nx run-many -t lint test build` passes.
+- [x] `apps/web` and `apps/web-e2e` (Playwright) are generated. The app uses standalone components, `OnPush`, and lazy routes.
+- [x] Empty libs are created with tags (`type:feature|ui|data-access|util`), and `@nx/enforce-module-boundaries` is enabled.
+- [x] `nx run-many -t lint test build` passes.
 
 ### PBI-004: Local orchestration of the frontend through Aspire
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 2 · **Refs** TA §11.4 · **Depends on** PBI-002, PBI-003
