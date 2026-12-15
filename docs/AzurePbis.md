@@ -46,7 +46,7 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 
 - [ ] `backend/` contains `TerraformHero.slnx` and `global.json`. The build configuration files are delivered in PBI-064.
 - [ ] `frontend/` contains an empty Nx workspace with `package-lock.json`.
-- [ ] Root `.editorconfig` (`root = true`, shared basics), `.gitignore`, `README.md` (how to run locally), and `azure.yaml`.
+- [ ] Root `.editorconfig` (`root = true`, shared basics), `.gitignore` (including Terraform `.terraform/` and state files), and `README.md` (how to run locally).
 
 ### PBI-064: Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer)
 **Area** Backend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §11.5, NFR-10 · **Depends on** PBI-001
@@ -76,7 +76,6 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 ### PBI-004: Local orchestration of the frontend through Aspire
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 2 · **Refs** TA §11.4 · **Depends on** PBI-002, PBI-003
 
-- [ ] The AppHost registers `web` (`../../../frontend`) through the JavaScript hosting integration. It is excluded from publishing.
 - [ ] `frontend/apps/web/proxy.conf.json` forwards `/api` to the API, using the target supplied by Aspire.
 - [ ] The Angular app calls only the relative `/api` path, with no environment-specific URLs.
 
@@ -88,25 +87,28 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 - [ ] An aggregate `ci-passed` job is the only required status check.
 - [ ] The Nx cache and NuGet cache are enabled. `permissions: contents: read` is the default.
 
-### PBI-006: Azure infrastructure (Bicep via azd + Aspire)
-**Area** Infra · **Iteration** M0 · **Priority** M · **Effort** 8 · **Refs** TA §10.1, §10.2 · **Depends on** PBI-002
+### PBI-006: Azure infrastructure (Terraform, state in Azure Storage)
+**Area** Infra · **Iteration** M0 · **Priority** M · **Effort** 8 · **Refs** TA §10.1, §10.2, §11 · **Depends on** PBI-002
 
-- [ ] `infra/` provisions per environment: RG, ACR (admin disabled), Log Analytics + App Insights (local auth disabled), ACA environment, Container App `api`, SWA Standard with the linked backend → `api`, and the user-assigned identity for the apps.
+- [ ] `infra/bootstrap` creates the state storage account once: one container per environment (`tfstate-dev`, `tfstate-prod`), blob versioning and soft delete on, public access off.
+- [ ] `infra/environments/dev` and `infra/environments/prod` are Terraform (`azurerm`) roots. They provision per environment: RG, ACR (admin disabled), Log Analytics + App Insights (local auth disabled), ACA environment, Container App `api`, SWA Standard with the linked backend → `api`, and the user-assigned identity for the apps.
+- [ ] The `azurerm` backend uses `use_azuread_auth`, one blob per environment state, and blob-lease locking. No storage keys or state files are committed.
+- [ ] Terraform ignores `api` image changes after creation (`lifecycle.ignore_changes`), so CI sets the image.
 - [ ] RBAC: the apps identity has `AcrPull`, `Monitoring Metrics Publisher`, and (later) `Key Vault Secrets User`.
 - [ ] `api` scales from 0 (dev) and from 1 (prod), with an HTTP scale rule.
-- [ ] `azd provision` succeeds for `dev`.
+- [ ] `terraform apply` succeeds for `dev`, and a second `plan` shows no changes.
 
 ### PBI-007: GitHub OIDC deployment identity and environments
 **Area** Infra · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §10.2, §12.2 · **Depends on** PBI-006
 
 - [ ] The user-assigned identity `id-terraformhero-github-{env}` has federated credentials with the subjects `repo:<org>/<repo>:environment:dev|prod`.
-- [ ] Roles: `Contributor` (RG) and `AcrPush` (ACR).
+- [ ] Roles: `Contributor` (RG), `AcrPush` (ACR), and `Storage Blob Data Contributor` (tfstate storage account).
 - [ ] The GitHub environments `dev` and `prod` hold only non-secret variables. `prod` requires approval.
 
 ### PBI-008: Deployment workflow (infra, api, web, smoke)
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 5 · **Refs** TA §12.1, §10.2 · **Depends on** PBI-005, PBI-007
 
-- [ ] `deploy.yml` runs the `infra` (azd provision), `api` (SHA-tagged image → `azd deploy api`), `web`, and `smoke` jobs.
+- [ ] `deploy.yml` runs the `infra` (`terraform apply`), `api` (SHA-tagged image → `az containerapp update`), `web`, and `smoke` jobs.
 - [ ] The `web` job fetches the SWA deployment token through Azure CLI after the OIDC login, masks it, and deploys `frontend/dist/apps/web/browser` with `skip_app_build: true`.
 - [ ] The smoke job checks `/api/health` through the SWA hostname and the landing page.
 - [ ] A push to `main` deploys dev. `prod` deploys after manual approval.
