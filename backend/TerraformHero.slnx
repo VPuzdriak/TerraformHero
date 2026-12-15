@@ -1,2 +1,7 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TerraformHero.Api/TerraformHero.Api.csproj" />
+    <Project Path="src/TerraformHero.AppHost/TerraformHero.AppHost.csproj" />
+    <Project Path="src/TerraformHero.ServiceDefaults/TerraformHero.ServiceDefaults.csproj" />
+  </Folder>
 </Solution>

@@ -18,16 +18,16 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 
 | Metric | Value |
 | --- | --- |
-| Current phase | Specification complete. M0 not started. |
-| MVP PBIs done | 1 / 59 |
-| MVP story points done | 2 / 280 |
+| Current phase | Specification complete. M0 in progress. |
+| MVP PBIs done | 2 / 59 |
+| MVP story points done | 5 / 280 |
 | Post-MVP PBIs | 5 (26+ pts) |
 
 ## Milestones
 
 | Milestone | Scope (TA §14) | PBIs | Points | Done | Status | Target date | Exit criteria met |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 1 | 🟦 | TBD | ⬜ |
+| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 2 | 🟦 | TBD | ⬜ |
 | M1: Engine core | Parser, evaluator, plan/apply, `/simulate` | 12 | 71 | 0 | ⬜ | TBD | ⬜ |
 | M2: Lesson experience | Lesson UI, content and checks, lessons 1–8 | 16 | 73 | 0 | ⬜ | TBD | ⬜ |
 | M3: Azure path complete | Full azurerm, modules, state, lessons 9–20 | 12 | 70 | 0 | ⬜ | TBD | ⬜ |
@@ -44,7 +44,7 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PBI-001 | Repository scaffolding and folder structure | M | 2 | ✅ | | | |
 | PBI-064 | Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer) | M | 3 | ✅ | | | Warnings as errors everywhere. Marked done before merge; lock files, CI, and PR are still pending. |
-| PBI-002 | Aspire AppHost, ServiceDefaults, and empty API | M | 3 | ⬜ | | | |
+| PBI-002 | Aspire AppHost, ServiceDefaults, and empty API | M | 3 | ✅ | | | Health endpoints are mapped only in Development (ServiceDefaults default). Revisit before the PBI-008 smoke check. |
 | PBI-003 | Nx Angular application shell | M | 3 | ⬜ | | | |
 | PBI-004 | Local orchestration of the frontend through Aspire | M | 2 | ⬜ | | | |
 | PBI-005 | CI workflow with path filters | M | 3 | ⬜ | | | |
@@ -153,7 +153,7 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | 2026-12-15 | Taste Skill (`design-taste-frontend`) rejected. In-house design guidelines and own tooling are used instead. | Security scan: Gen Agent Trust Hub rated it Critical (malware flag, blacklisted URLs, prompt injection). Snyk rated it Medium. | TA §11.2, §11.3, R6 |
 | 2026-12-15 | Backend and frontend live in separate top-level folders (`backend/`, `frontend/`). Content, infra, and CI stay at the root. | Independent toolchains and path-scoped CI and Dependabot. | TA §11 |
 | 2026-12-15 | Infrastructure is Terraform (`azurerm`), not Bicep or azd. Remote state is in one Azure Storage account with one container per environment. Aspire is used for local runs only. | One IaC tool that the team uses, and no azd dependency. Keeps state out of the repository and gives locking through blob leases. | TA §5.2, §10, §11.4 |
-| 2026-12-15 | Backend uses central package management, a shared `Directory.Build.props`, `.editorconfig`, and SonarAnalyzer.CSharp (as a `GlobalPackageReference`). Warnings are treated as errors in **every** build (local and CI). | One place for versions and build settings. Consistent style. Static analysis without a Sonar server. Issues are caught before PR. | TA §11.5, PBI-064 |
+| 2026-12-15 | Backend uses central package management, a shared `Directory.Build.props`, `.editorconfig`, and SonarAnalyzer.CSharp (referenced from `Directory.Build.props`). Warnings are treated as errors in **every** build (local and CI). | One place for versions and build settings. Consistent style. Static analysis without a Sonar server. Issues are caught before PR. | TA §11.5, PBI-064 |
 
 ## Open Questions
 
@@ -172,4 +172,5 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | 2026-12-15 | Technical assignment drafted, then revised: SWA + ACA hosting, Taste Skill replaced with in-house design guidelines, backend and frontend folders split. |
 | 2026-12-15 | Backlog created (63 PBIs, 277 MVP points), and this progress tracker added. |
 | 2026-12-15 | Backend build standards added (TA §11.5): CPM, `Directory.Build.props`, `.editorconfig`, SonarAnalyzer.CSharp, warnings as errors. New PBI-064 (M0, 3 pts). The MVP is now 59 PBIs and 280 points. |
+| 2026-12-15 | PBI-002 completed: AppHost, ServiceDefaults, and the empty API (`/health`, `/alive`, `/openapi/v1.json`). Central package versions moved to `Directory.Packages.props`. Lock files generated. Traces verified in the Aspire dashboard. |
 | 2026-12-15 | Project docs (`Idea.md`, `TechnicalAssignment.md`, `AzurePbis.md`, `Progress.md`) moved to `docs/`. |

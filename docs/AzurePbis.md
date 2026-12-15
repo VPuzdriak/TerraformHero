@@ -18,7 +18,7 @@ All PBIs share this **Definition of Done**:
 
 - Code is merged to `main` through a reviewed PR, and `ci-passed` is green.
 - Tests are added for the new behavior. Backend engine coverage stays ≥ 80% (NFR-10).
-- Backend: zero build warnings (warnings are errors in every build, including SonarAnalyzer.CSharp rules), `dotnet format --verify-no-changes` passes, and new packages are versioned only in `Directory.Packages.props` (TA §11.5).
+- Backend: zero build warnings (warnings are errors in every build, including SonarAnalyzer.CSharp rules), `dotnet format whitespace --verify-no-changes` passes, and new packages are versioned only in `Directory.Packages.props` (TA §11.5).
 - The change is deployed to `dev` automatically, and the related docs are updated.
 - UI PRs complete the design review checklist and pass the visual, axe, and Lighthouse checks (TA §11.2).
 - No secrets are stored in code or pipelines.
@@ -52,7 +52,7 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 **Area** Backend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §11.5, NFR-10 · **Depends on** PBI-001
 
 - [x] `backend/Directory.Packages.props` enables central package management (`ManagePackageVersionsCentrally`, `CentralPackageTransitivePinningEnabled`). No `.csproj` contains a package `Version`.
-- [x] `SonarAnalyzer.CSharp` is added once as a `GlobalPackageReference` and is active in every project.
+- [x] `SonarAnalyzer.CSharp` is referenced once in `backend/Directory.Build.props` (version in `Directory.Packages.props`) and is active in every project.
 - [x] `backend/Directory.Build.props` sets `net11.0`, `Nullable`, `ImplicitUsings`, `LangVersion`, `AnalysisLevel=latest-recommended`, `EnforceCodeStyleInBuild`, `GenerateDocumentationFile` (src only), `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors` (always on, locally and in CI), and CI-only `ContinuousIntegrationBuild` and `Deterministic`.
 - [x] `backend/.editorconfig` defines the C# style, naming rules, and IDE, CA, and Sonar severities, with a reason for every deviation from "Sonar way". Generated code is excluded.
 - [ ] Lock files are committed (`RestorePackagesWithLockFile`). `nuget.config` has package source mapping, and `NuGetAudit` fails the build on high or critical advisories.
@@ -62,9 +62,9 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 ### PBI-002: Aspire AppHost, ServiceDefaults, and empty API
 **Area** Backend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §5.2, §11.4, NFR-08 · **Depends on** PBI-001, PBI-064
 
-- [ ] `TerraformHero.AppHost` and `TerraformHero.ServiceDefaults` are created (OpenTelemetry, health checks, resilience).
-- [ ] `TerraformHero.Api` (Minimal APIs, .NET 11) exposes `/health` and `/alive`, and publishes `/openapi/v1.json`.
-- [ ] `aspire run` starts the API, and traces appear in the Aspire dashboard.
+- [x] `TerraformHero.AppHost` and `TerraformHero.ServiceDefaults` are created (OpenTelemetry, health checks, resilience).
+- [x] `TerraformHero.Api` (Minimal APIs, .NET 11) exposes `/health` and `/alive`, and publishes `/openapi/v1.json`.
+- [x] `aspire run` starts the API, and traces appear in the Aspire dashboard.
 
 ### PBI-003: Nx Angular application shell
 **Area** Frontend · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §11, §11.1 · **Depends on** PBI-001
@@ -83,7 +83,7 @@ Create the repository layout with separate `backend/` and `frontend/` folders, p
 **Area** DevOps · **Iteration** M0 · **Priority** M · **Effort** 3 · **Refs** TA §12.1, §12.2, §11.5 · **Depends on** PBI-002, PBI-003, PBI-064
 
 - [ ] `ci.yml` has `backend`, `frontend`, `content`, `e2e`, and `security` jobs, triggered by `backend/**`, `frontend/**`, and `content/**` path filters.
-- [ ] The `backend` job runs `dotnet restore --locked-mode`, `dotnet format --verify-no-changes`, `dotnet build -c Release` (warnings as errors), and the tests with coverage.
+- [ ] The `backend` job runs `dotnet restore --locked-mode`, `dotnet format whitespace --verify-no-changes`, `dotnet build -c Release` (warnings as errors), and the tests with coverage.
 - [ ] An aggregate `ci-passed` job is the only required status check.
 - [ ] The Nx cache and NuGet cache are enabled. `permissions: contents: read` is the default.
 

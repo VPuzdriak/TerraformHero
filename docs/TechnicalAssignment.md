@@ -613,7 +613,7 @@ All .NET projects under `backend/` share one build configuration. Individual `.c
 
 - `ManagePackageVersionsCentrally=true`: every NuGet version is declared once, with `<PackageVersion>`. A `Version` attribute in a `.csproj` fails the build (NU1008).
 - `CentralPackageTransitivePinningEnabled=true`: vulnerable or conflicting transitive packages are pinned centrally.
-- Analyzers that apply to every project are declared once as `<GlobalPackageReference>` (`SonarAnalyzer.CSharp`). No `.csproj` references them directly.
+- Analyzers that apply to every project are referenced once in `backend/Directory.Build.props` (`SonarAnalyzer.CSharp`, `PrivateAssets="all"`), with the version in `Directory.Packages.props`. No `.csproj` references them directly.
 - Lock files: `RestorePackagesWithLockFile=true`. The `packages.lock.json` files are committed, and CI restores with `--locked-mode`.
 - `nuget.config` uses nuget.org only, with package source mapping. `NuGetAudit` (`NuGetAuditMode=all`) runs on restore, and high or critical advisories fail the build.
 - Dependabot updates `Directory.Packages.props` (CPM is supported).
@@ -644,11 +644,11 @@ All .NET projects under `backend/` share one build configuration. Individual `.c
   - file-scoped namespaces, `var` preferences, expression-bodied members, `using` placement, and primary constructors where suitable;
   - naming rules (`_camelCase` private fields, `PascalCase` constants, `I` prefix for interfaces, `Async` suffix);
   - severities for IDE, CA, and Sonar (`S####`) rules. Rules are tuned **only** in `.editorconfig`, never with `#pragma` or `[SuppressMessage]` without a justification comment.
-- `dotnet format --verify-no-changes` runs in CI.
+- `dotnet format whitespace --verify-no-changes` runs in CI.
 
 **Static analysis (SonarAnalyzer.CSharp)**
 
-- The [SonarAnalyzer.CSharp](https://www.nuget.org/packages/SonarAnalyzer.CSharp) NuGet package (Sonar's open-source Roslyn analyzers, the same rules as SonarQube/SonarCloud for C#) is applied to all projects through `GlobalPackageReference`. It runs in the IDE and in every build, and needs no Sonar server or token.
+- The [SonarAnalyzer.CSharp](https://www.nuget.org/packages/SonarAnalyzer.CSharp) NuGet package (Sonar's open-source Roslyn analyzers, the same rules as SonarQube/SonarCloud for C#) is applied to all projects from `backend/Directory.Build.props`. It runs in the IDE and in every build, and needs no Sonar server or token.
 - The default "Sonar way" rule set is used. Deviations are listed in `backend/.editorconfig` with a short reason.
 - Because `TreatWarningsAsErrors` is always on, any Sonar issue of severity `warning` or higher fails the build, locally and in the `backend` CI job.
 - Rules that should not block the build are set to `suggestion` or `none` in `backend/.editorconfig`, with a reason. Warnings are never silenced with `NoWarn` or `WarningsNotAsErrors` in project files.
@@ -663,7 +663,7 @@ All .NET projects under `backend/` share one build configuration. Individual `.c
 
 | Workflow | Trigger | Jobs |
 | --- | --- | --- |
-| `ci.yml` | `pull_request`, push to `main` | Jobs are triggered by path filters (`dorny/paths-filter` or equivalent). **backend** (`backend/**`, `content/**`): `dotnet restore --locked-mode`, `dotnet format --verify-no-changes`, `dotnet build -c Release` (warnings as errors, including Sonar rules), and test with coverage, all with `working-directory: backend`. **frontend** (`frontend/**`): `npm ci`, `nx affected -t lint test build` (with Nx cache), with `working-directory: frontend`. **content** (`content/**`): validate the schema and run the solution-passes-checks tests. **e2e** (any of the above): start the stack through Aspire testing, then run Playwright smoke tests. **security:** CodeQL, dependency review. A final `ci-passed` job aggregates the results and is the only required status check, so skipped jobs don't block merges. |
+| `ci.yml` | `pull_request`, push to `main` | Jobs are triggered by path filters (`dorny/paths-filter` or equivalent). **backend** (`backend/**`, `content/**`): `dotnet restore --locked-mode`, `dotnet format whitespace --verify-no-changes`, `dotnet build -c Release` (warnings as errors, including Sonar rules), and test with coverage, all with `working-directory: backend`. **frontend** (`frontend/**`): `npm ci`, `nx affected -t lint test build` (with Nx cache), with `working-directory: frontend`. **content** (`content/**`): validate the schema and run the solution-passes-checks tests. **e2e** (any of the above): start the stack through Aspire testing, then run Playwright smoke tests. **security:** CodeQL, dependency review. A final `ci-passed` job aggregates the results and is the only required status check, so skipped jobs don't block merges. |
 | `deploy.yml` | Push to `main` deploys **dev** automatically. A manual approval through the GitHub `prod` environment deploys **prod**. Also available through `workflow_dispatch`. | **infra:** `azure/login` (OIDC) → `terraform -chdir=infra/environments/<env> init` and `apply` (on `main`, when `infra/` changed). **api:** build and push the image to ACR (tagged with the commit SHA) → `az containerapp update --image` for the `api` Container App. **web:** `nx build web --configuration=production` (in `frontend/`) → fetch the SWA deployment token through Azure CLI (see §10.2) → `Azure/static-web-apps-deploy` with `skip_app_build: true` and the prebuilt `frontend/dist/apps/web/browser` folder. **smoke:** check `/api/health` through the SWA hostname, and the landing page. |
 | `pr-preview.yml` (S) | `pull_request` opened/synchronized/closed (targeting `main`) | Builds `web` and deploys it to a **SWA preview environment** on the `dev` Static Web App. The preview uses the dev linked API. The workflow comments the URL on the PR and closes the environment when the PR closes. |
 | `frontend-design.yml` | After `pr-preview.yml` deploys a preview for a PR that changes `frontend/` | Runs Playwright visual regression and axe checks, plus Lighthouse CI against the preview URL. Uploads the screenshot diffs and reports as artifacts and posts a summary on the PR. Visual diffs require reviewer approval; accessibility and performance-budget failures block the merge (see §11.2). Runs with `contents: read` only and no Azure credentials. |
