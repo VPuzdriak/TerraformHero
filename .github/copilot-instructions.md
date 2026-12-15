@@ -17,7 +17,7 @@ The product and technical specs live in [docs/Idea.md](../docs/Idea.md), [docs/T
 - `backend/`: everything .NET. The Aspire AppHost, the API, the simulation engine, and the xUnit v3 tests in `backend/tests/` (run on the Microsoft Testing Platform). Run `dotnet` commands from `backend/`.
 - `frontend/`: the Nx workspace (Angular, Monaco, xterm.js). Run `npm` and `nx` commands from `frontend/`. Playwright end-to-end tests live in `frontend/apps/web-e2e`.
 - `content/`: lesson content (`lesson.yaml`, starter and solution files). Content is validated by tests.
-- `infra/`: Bicep generated from the Aspire app model through `azd`. Changes are reviewed like any other code.
+- `infra/`: Terraform (`azurerm`) for Azure. Each environment is a root under `infra/environments/`, and state lives in Azure Storage, never in the repository. Changes are reviewed like any other code.
 - `docs/`: specifications and progress tracking. Do not add new planning markdown files unless asked.
 
 ## Backend (.NET)

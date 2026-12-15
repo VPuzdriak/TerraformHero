@@ -1,0 +1,40 @@
+# .NET build output and tooling
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage/
+*.trx
+.idea/
+
+# Node / Nx / Angular
+node_modules/
+dist/
+.nx/cache/
+.angular/cache/
+npm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+
+# Aspire local state
+.aspire/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

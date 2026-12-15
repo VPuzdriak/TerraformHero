@@ -42,13 +42,13 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 
 | ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PBI-001 | Repository scaffolding and folder structure | M | 2 | ⬜ | | | |
+| PBI-001 | Repository scaffolding and folder structure | M | 2 | 🟦 | | | |
 | PBI-064 | Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer) | M | 3 | ⬜ | | | Warnings as errors everywhere. |
 | PBI-002 | Aspire AppHost, ServiceDefaults, and empty API | M | 3 | ⬜ | | | |
 | PBI-003 | Nx Angular application shell | M | 3 | ⬜ | | | |
 | PBI-004 | Local orchestration of the frontend through Aspire | M | 2 | ⬜ | | | |
 | PBI-005 | CI workflow with path filters | M | 3 | ⬜ | | | |
-| PBI-006 | Azure infrastructure (Bicep via azd + Aspire) | M | 8 | ⬜ | | | |
+| PBI-006 | Azure infrastructure (Terraform, state in Azure Storage) | M | 8 | ⬜ | | | |
 | PBI-007 | GitHub OIDC deployment identity and environments | M | 3 | ⬜ | | | |
 | PBI-008 | Deployment workflow (infra, api, web, smoke) | M | 5 | ⬜ | | | |
 | PBI-009 | Security baseline for the repository | M | 2 | ⬜ | | | |
@@ -152,6 +152,7 @@ This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) a
 | 2026-12-15 | Frontend on Azure Static Web Apps (Standard), API on Azure Container Apps as the SWA linked backend. | Global CDN for static files, PR previews, and same-origin `/api` with no CORS. | TA §5.1, §10.1 |
 | 2026-12-15 | Taste Skill (`design-taste-frontend`) rejected. In-house design guidelines and own tooling are used instead. | Security scan: Gen Agent Trust Hub rated it Critical (malware flag, blacklisted URLs, prompt injection). Snyk rated it Medium. | TA §11.2, §11.3, R6 |
 | 2026-12-15 | Backend and frontend live in separate top-level folders (`backend/`, `frontend/`). Content, infra, and CI stay at the root. | Independent toolchains and path-scoped CI and Dependabot. | TA §11 |
+| 2026-12-15 | Infrastructure is Terraform (`azurerm`), not Bicep or azd. Remote state is in one Azure Storage account with one container per environment. Aspire is used for local runs only. | One IaC tool that the team uses, and no azd dependency. Keeps state out of the repository and gives locking through blob leases. | TA §5.2, §10, §11.4 |
 | 2026-12-15 | Backend uses central package management, a shared `Directory.Build.props`, `.editorconfig`, and SonarAnalyzer.CSharp (as a `GlobalPackageReference`). Warnings are treated as errors in **every** build (local and CI). | One place for versions and build settings. Consistent style. Static analysis without a Sonar server. Issues are caught before PR. | TA §11.5, PBI-064 |
 
 ## Open Questions
