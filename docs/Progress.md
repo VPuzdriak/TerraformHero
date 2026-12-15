@@ -1,0 +1,172 @@
+# Terraform Hero: Progress Tracker
+
+This file tracks progress against [AzurePbis.md](./AzurePbis.md) (the backlog) and [TechnicalAssignment.md](./TechnicalAssignment.md) (TA). Update it in the same PR as the work.
+
+**Last updated:** 2026-12-15
+
+## Status Legend
+
+| Status | Meaning |
+| --- | --- |
+| ⬜ Not started | Not started yet. |
+| 🟦 In progress | Work has started (branch or PR open). |
+| 🟨 Blocked | Cannot proceed. Explain why in Notes. |
+| ✅ Done | Meets the Definition of Done in [AzurePbis.md](./AzurePbis.md). |
+| ⏭️ Deferred | Moved out of the current milestone or scope. |
+
+## Overall Summary
+
+| Metric | Value |
+| --- | --- |
+| Current phase | Specification complete. M0 not started. |
+| MVP PBIs done | 0 / 59 |
+| MVP story points done | 0 / 280 |
+| Post-MVP PBIs | 5 (26+ pts) |
+
+## Milestones
+
+| Milestone | Scope (TA §14) | PBIs | Points | Done | Status | Target date | Exit criteria met |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M0: Foundation | Repo, Aspire, backend build standards, CI/CD, Azure infra, design system | 12 | 40 | 0 | ⬜ | TBD | ⬜ |
+| M1: Engine core | Parser, evaluator, plan/apply, `/simulate` | 12 | 71 | 0 | ⬜ | TBD | ⬜ |
+| M2: Lesson experience | Lesson UI, content and checks, lessons 1–8 | 16 | 73 | 0 | ⬜ | TBD | ⬜ |
+| M3: Azure path complete | Full azurerm, modules, state, lessons 9–20 | 12 | 70 | 0 | ⬜ | TBD | ⬜ |
+| M4: Hardening & launch | A11y, performance, security, prod go-live | 7 | 26 | 0 | ⬜ | TBD | ⬜ |
+| Post-MVP | AWS path, console, search, export, graph view | 5 | 26+ | 0 | ⬜ | — | — |
+
+## Backlog Board
+
+`ADO #` is the Azure DevOps work item number, filled in after import.
+
+### M0: Foundation
+
+| ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PBI-001 | Repository scaffolding and folder structure | M | 2 | ⬜ | | | |
+| PBI-064 | Backend build standards (CPM, Build.props, .editorconfig, SonarAnalyzer) | M | 3 | ⬜ | | | Warnings as errors everywhere. |
+| PBI-002 | Aspire AppHost, ServiceDefaults, and empty API | M | 3 | ⬜ | | | |
+| PBI-003 | Nx Angular application shell | M | 3 | ⬜ | | | |
+| PBI-004 | Local orchestration of the frontend through Aspire | M | 2 | ⬜ | | | |
+| PBI-005 | CI workflow with path filters | M | 3 | ⬜ | | | |
+| PBI-006 | Azure infrastructure (Bicep via azd + Aspire) | M | 8 | ⬜ | | | |
+| PBI-007 | GitHub OIDC deployment identity and environments | M | 3 | ⬜ | | | |
+| PBI-008 | Deployment workflow (infra, api, web, smoke) | M | 5 | ⬜ | | | |
+| PBI-009 | Security baseline for the repository | M | 2 | ⬜ | | | |
+| PBI-010 | Design guidelines, tokens, and agent instructions | M | 5 | ⬜ | | | |
+| PBI-011 | PR template and third-party tools policy | M | 1 | ⬜ | | | |
+
+### M1: Engine Core
+
+| ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PBI-012 | HCL lexer and parser with source spans | M | 13 | ⬜ | | | |
+| PBI-013 | Expression evaluator and built-in functions | M | 8 | ⬜ | | | |
+| PBI-014 | Variables, locals, and outputs | M | 5 | ⬜ | | | |
+| PBI-015 | Dependency graph | M | 5 | ⬜ | | | |
+| PBI-016 | Simulated provider abstraction, `azurerm_resource_group`, and `random` | M | 8 | ⬜ | | | |
+| PBI-017 | State model (v4-like JSON) | M | 3 | ⬜ | | | |
+| PBI-018 | CLI command parser, dispatcher, and shell helpers | M | 3 | ⬜ | | | |
+| PBI-019 | `version`, `init`, `validate`, and `fmt` | M | 5 | ⬜ | | | |
+| PBI-020 | `plan` diff engine and renderer | M | 8 | ⬜ | | | |
+| PBI-021 | `apply`, `destroy`, and `output` | M | 5 | ⬜ | | | |
+| PBI-022 | Simulation API endpoints, limits, and rate limiting | M | 5 | ⬜ | | | |
+| PBI-023 | Golden output test harness | M | 3 | ⬜ | | | |
+
+### M2: Lesson Experience
+
+| ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PBI-031 | Content schemas, loader, and content endpoints | M | 5 | ⬜ | | | |
+| PBI-032 | Check registry and evaluators | M | 8 | ⬜ | | | |
+| PBI-033 | Content validation in CI | M | 3 | ⬜ | | | |
+| PBI-034 | Generated OpenAPI client | M | 2 | ⬜ | | | |
+| PBI-035 | Landing and path pages | M | 5 | ⬜ | | | |
+| PBI-036 | Lesson page layout and instructions | M | 5 | ⬜ | | | |
+| PBI-037 | Monaco editor with HCL support | M | 8 | ⬜ | | | |
+| PBI-038 | Terminal with xterm.js | M | 8 | ⬜ | | | |
+| PBI-039 | Checks panel and success state | M | 3 | ⬜ | | | |
+| PBI-040 | Hints, show solution, and reset lesson | M | 3 | ⬜ | | | |
+| PBI-041 | Local progress persistence | M | 5 | ⬜ | | | |
+| PBI-042 | Static Web Apps configuration | M | 2 | ⬜ | | | |
+| PBI-043 | PR preview and frontend design workflows | S | 3 | ⬜ | | | |
+| PBI-044 | End-to-end tests for core journeys | M | 3 | ⬜ | | | |
+| PBI-047 | Lessons 1–8 (Basics and Language) | M | 8 | ⬜ | | | |
+| PBI-048 | Simulated `utility` providers | M | 2 | ⬜ | | | |
+
+### M3: Azure Path Complete
+
+| ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PBI-024 | `count`, `for_each`, splat, and dynamic blocks | M | 8 | ⬜ | | | |
+| PBI-025 | Local modules | M | 8 | ⬜ | | | |
+| PBI-026 | State commands and the `moved` block | M | 5 | ⬜ | | | |
+| PBI-027 | Workspaces and simulated backends | M | 5 | ⬜ | | | |
+| PBI-028 | `import` with lesson fixtures | M | 3 | ⬜ | | | |
+| PBI-029 | `graph` command | M | 2 | ⬜ | | | |
+| PBI-045 | Provider schema endpoint and editor autocomplete | S | 5 | ⬜ | | | |
+| PBI-046 | Simulated resources "portal" view | S | 3 | ⬜ | | | |
+| PBI-049 | Simulated `az` CLI subset | S | 2 | ⬜ | | | |
+| PBI-050 | Full `azurerm` MVP resource coverage | M | 13 | ⬜ | | | |
+| PBI-051 | Lessons 9–15 (Azure resources) | M | 8 | ⬜ | | | |
+| PBI-052 | Lessons 16–20 (State, Modules, Capstone) | M | 8 | ⬜ | | | |
+
+### M4: Hardening & Launch
+
+| ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PBI-053 | Accessibility audit (WCAG 2.1 AA) | M | 5 | ⬜ | | | |
+| PBI-054 | Performance and load verification | M | 5 | ⬜ | | | |
+| PBI-055 | Security hardening | M | 5 | ⬜ | | | |
+| PBI-056 | Observability dashboards and alerts | M | 3 | ⬜ | | | |
+| PBI-057 | Production environment and custom domain | M | 3 | ⬜ | | | |
+| PBI-058 | Privacy, telemetry notice, and legal disclaimer | M | 2 | ⬜ | | | |
+| PBI-059 | Mobile read-only lesson view | M | 3 | ⬜ | | | |
+
+### Post-MVP
+
+| ID | Title | Pri | Pts | Status | ADO # | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PBI-030 | `terraform console` | S | 3 | ⬜ | | | |
+| PBI-060 | Lesson search and filtering | C | 3 | ⬜ | | | |
+| PBI-061 | Export and import progress | C | 2 | ⬜ | | | |
+| PBI-062 | Visual dependency graph | C | 5 | ⬜ | | | |
+| PBI-063 | AWS learning path | C | 13+ | ⬜ | | | Split before starting. |
+
+## MVP Acceptance Criteria (TA §15)
+
+| # | Criterion | Verified by | Status |
+| --- | --- | --- | --- |
+| 1 | 20 Azure lessons, each can be opened by URL | PBI-047, PBI-051, PBI-052, PBI-036 | ⬜ |
+| 2 | Every lesson's checks pass when its instructions are followed | PBI-033, manual QA | ⬜ |
+| 3 | CLI commands behave as specified in TA §6.3 | PBI-019–PBI-029, PBI-023 | ⬜ |
+| 4 | No calls to real cloud APIs at runtime | Code review, egress review | ⬜ |
+| 5 | Progress persists; "Reset lesson" and "Reset all" work | PBI-040, PBI-041, PBI-044 | ⬜ |
+| 6 | SWA + ACA, deployed only through GitHub Actions with OIDC and Managed Identities | PBI-007, PBI-008, PBI-057 | ⬜ |
+| 7 | NFR-01, NFR-06, and NFR-08 verified and recorded | PBI-053, PBI-054, PBI-056 | ⬜ |
+
+## Decision Log
+
+| Date | Decision | Rationale | Reference |
+| --- | --- | --- | --- |
+| 2026-12-15 | The simulation engine runs in the .NET backend, and the API is stateless (the client stores the workspace and state). | One testable engine, also used by content CI. No database, easy scaling, fits "no auth". | TA §5.1 |
+| 2026-12-15 | Frontend on Azure Static Web Apps (Standard), API on Azure Container Apps as the SWA linked backend. | Global CDN for static files, PR previews, and same-origin `/api` with no CORS. | TA §5.1, §10.1 |
+| 2026-12-15 | Taste Skill (`design-taste-frontend`) rejected. In-house design guidelines and own tooling are used instead. | Security scan: Gen Agent Trust Hub rated it Critical (malware flag, blacklisted URLs, prompt injection). Snyk rated it Medium. | TA §11.2, §11.3, R6 |
+| 2026-12-15 | Backend and frontend live in separate top-level folders (`backend/`, `frontend/`). Content, infra, and CI stay at the root. | Independent toolchains and path-scoped CI and Dependabot. | TA §11 |
+| 2026-12-15 | Backend uses central package management, a shared `Directory.Build.props`, `.editorconfig`, and SonarAnalyzer.CSharp (as a `GlobalPackageReference`). Warnings are treated as errors in **every** build (local and CI). | One place for versions and build settings. Consistent style. Static analysis without a Sonar server. Issues are caught before PR. | TA §11.5, PBI-064 |
+
+## Open Questions
+
+| # | Question | Owner | Status |
+| --- | --- | --- | --- |
+| Q1 | Run the simulation client-side (WASM) later? | Product owner | Open (not in MVP) |
+| Q2 | Browser telemetry, or server-side only? | Product owner | Open (proposal: server-side only) |
+| Q3 | Custom domain, branding, and "Terraform" trademark use | Product owner | Open |
+
+## Change Log
+
+| Date | Change |
+| --- | --- |
+| 2026-12-15 | Technical assignment drafted, then revised: SWA + ACA hosting, Taste Skill replaced with in-house design guidelines, backend and frontend folders split. |
+| 2026-12-15 | Backlog created (63 PBIs, 277 MVP points), and this progress tracker added. |
+| 2026-12-15 | Backend build standards added (TA §11.5): CPM, `Directory.Build.props`, `.editorconfig`, SonarAnalyzer.CSharp, warnings as errors. New PBI-064 (M0, 3 pts). The MVP is now 59 PBIs and 280 points. |
+| 2026-12-15 | Project docs (`Idea.md`, `TechnicalAssignment.md`, `AzurePbis.md`, `Progress.md`) moved to `docs/`. |
